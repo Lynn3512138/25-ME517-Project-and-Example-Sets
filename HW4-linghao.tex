@@ -1,0 +1,138 @@
+\setcounter{section}{4} % This causes the next section to be Appendix B
+
+
+\subsection*{4--1}
+From class, the deflection of the material is given by 
+\begin{equation*}
+    u_y(z,t) = \frac{z^4-2Lz^3+L^3z}{24I_x}\int^t_0 \phi(t-\tau)\dot{J_c}d\tau \\
+\end{equation*}
+From the distance-dependent term, we now the maximum deflection occues at $x=\frac L2$. Thus , we have
+\begin{align*}
+        u_y(\frac L2,t) &= \frac{5L^4}{384I_x}\int^t_0 \phi(t-\tau)\dot{J_c}d\tau \\ 
+        &= \frac{-5L^4}{1536I_x}(J_\infty + (J_0 - J_\infty) \exp\left[-\frac{t}{\tau_c}\right]) \\
+\end{align*}
+The above equation holds because $\phi(t) = -\frac14 \text(lb/in)$
+From the problem, we have 
+\begin{align*}
+\frac{-5L^4}{1536I_x}(J_\infty + (J_0 - J_\infty) \exp\left[-\frac{30}{\tau_c}\right]) &=-0.6\\
+\frac{-5L^4}{1536I_x}(J_\infty + (J_0 - J_\infty) \exp\left[-\frac{60}{\tau_c}\right]) &=-0.75 \\
+    \frac{-5L^4}{1536I_x}J_\infty  &= -1.0 \\
+\end{align*}
+Assign L=4 ft = 48 in and $I_x$ = 1 $\text{in}^4$,  we obtain $J_{\infty}=5.785 \times10^{-5}\text{in}^2/\text{lb},\ J_{0}=2.087\times10^{-5} \text{in}^2/\text{lb},\ \tau_c=63.83 \text{min} $
+
+\bigskip
+\subsection*{4--2}
+The torque is $T_z = \alpha P_0 t$. In the cylinder material, it satisfies
+\begin{equation*}
+ \frac{\partial \phi}{\partial z}(z,t) = \frac 1{J_z} T_z(z,t) * \dot{\mu_c}(t) \\ 
+\end{equation*}
+Because the torque moment is the same across the material, $\frac{\partial \phi}{\partial z}(z,t)$ is independent of z, which indicates that 
+\begin{equation*}
+    \phi(z,t) = \Phi(t) \frac zL \\
+\end{equation*}
+Thus, we have
+\begin{equation*}
+    \Phi(t) = \frac L{J_z}T_z(z,t) * \dot{\mu_c}(t) = \frac L{J_z} \alpha P_0 t* \dot{\mu_c}(t)
+\end{equation*}
+
+\bigskip
+\subsection*{4--3}
+We assume that BC part experiences bending, while AB gets twisted. From beam equation in elastic theory, we have $\frac{d^2 u_y}{dx^2}=\frac{M_x(z)}{E_c I_X}$, and here, $M_x(x) = L-x $ if x is the distance from B on BC part. Then, we have
+\begin{align*}
+    \frac{d^2 u_y}{dx^2}&=\frac{F}{E I_x}(L-x) \\
+    u_x &= \frac{F}{E I_x}(\frac{Lx^2}{2}-\frac{x^3}6 +C_1x +C_2) \\
+\end{align*}
+For boundary conditions, we have when $x=0,\ u_x=0,\ u'_x=0$. Therefore, $C_1=C_2 = 0$. When $x=L$, the deflection is 
+\begin{equation*}
+    u_x = \frac{F}{E I_x}(\frac{L^3}{2}-\frac{L^3}6) = \frac{F L^3}{3E I_x} \\
+\end{equation*}
+where E is the modulus
+
+Then in the viscoelastic theory, we have
+\begin{equation*}
+    u_x =  \frac{L^3}{3 I_x} F(t) * \dot{E_c}(t) \\
+\end{equation*}
+While for the torsion, as in Problem 4-2, 
+\begin{equation*}
+    \Phi(t) = \frac L{J_z}T_z(z,t) * \dot{\mu_c}(t) = \frac {L^2}{J_z}F(t)* \dot{\mu_c}(t) \\
+\end{equation*}
+Yet the displacement is $R_0 \cdot \Phi(t)$. \\
+The the overall deflection is the vector sum of two part, which is $\frac{L^3}{3 I_x} F(t) * \dot{E_c}(t) +\frac {L^2R_0}{J_z}F(t)* \dot{\mu_c}(t)$ \\
+The stress then contains the bending and torsion stress. Assume the materials has radius $R_0$ The bending stress is given by $ \sigma_{bend} = R_0\frac{M(t)}{I_x}=\frac{R_0F(t)L}{I_x}$, while the torsion stress is $\sigma_{tor} =\frac{M(t)R_0}{J_z}=\frac{F(t)LR_0}{J_z} $. Therefore, the stress is  \\
+\begin{pmatrix}
+    0 &\frac{F(t)LR_0}{J_z} &0 \\
+    \frac{F(t)LR_0}{J_z}&-\frac{R_0F(t)L}{I_x} & 0\\
+    0&0&0 \\
+\end{pmatrix}
+
+\bigskip
+\subsection*{4--4}
+(a) To satisfy objectivity, it must satisfy $\widetilde{\psi}(\bn{F}) = \widetilde{\psi}(\bn{QF})$. Therefore,
+\begin{align*}
+    I_1(\bn{F^TQ^TQF}) &= I_1(\bn{F^TIF}) = I_1(\bn{F^TF}) \\
+    I_a(\bn{F^TQ^TQF},\hat{\bm{a}}_0) &= \hat{\bm{a}}_0 \cdot  \bn{F^TQ^TQF}\hat{\bm{a}}_0 = \hat{\bm{a}}_0 \cdot  \bn{F^TF}\hat{\bm{a}}_0 = I_a(\bn{QF},\hat{\bm{a}}_0) \\
+    &= I_a(\bn{C},\hat{\bm{a}}_0) \\
+\end{align*}
+Thus, it satisfies objectivity. 
+
+\medskip
+(b)
+\begin{align*}
+    \widetilde{\psi}(\bn{FR}) &= \frac{1}{2}C_{10} (I_1(\bn{R^TF^T F R})-3) + \frac{1}{4} k (I_a (\bn{R^TF^T F R},\hat{\bm{a}}_0),- 1)^2 \\
+    &= \frac{1}{2}C_{10} (I_1(\bn{R^TCR})-3) + \frac{1}{4} k (I_a (\bn{R^TC R},\hat{\bm{a}}_0),- 1)^2 \\
+\end{align*}
+$I_1(\bn{RCR}=I_1(\bn{C})$, while $I_a (\bn{R^TC R},\hat{\bm{a}}_0) =\hat{\bm{a}}_0 \cdot \bn{R^TCR} \hat{\bm{a}}_0$. To make sue that $\hat{\bm{a}}_0 \cdot \bn{R^TCR} \hat{\bm{a}}_0 = \hat{\bm{a}}_0 \cdot \bn{C} \hat{\bm{a}}_0$, it's apparent that $\bn{R}$ must be a set of orthogonal tensors that $\bn{H}\hat{\bm{a}}_0 = \hat{\bm{a}}_0$.  
+
+\medskip
+(c)
+\begin{align*}
+    \bn{P} &= \frac{\partial \tilde{\psi} (\bn{F})}{\bn{F}}  \\
+    &= \frac{1}{2} C_{10} 2\bn{F}+\frac12k(I_a -1) 2\bn{F}(\hat{\bm{a}}_0 \otimes \hat{\bm{a}}_0 \\
+    &= C_{10}\bn{F} + k(I_a -1) \bn{F}(\hat{\bm{a}}_0 \otimes \hat{\bm{a}}) \\
+\end{align*}
+
+\begin{align*}
+    \bn{\sigma} &= =J^{-1}\bn{P F^T} \\
+    &= \frac1{\sqrt{I_3}}[C_{10}\bn{F} + k(I_a -1) \bn{F}(\hat{\bm{a}}_0 \otimes \hat{\bm{a}})]F^T \\
+    &= \frac1{\sqrt{I_3}}[C_{10}\bn{B} + k(I_a -1) (\bn{F}\hat{\bm{a}}_0 )\otimes (\bn{F}\hat{\bm{a}})] \\
+\end{align*}
+
+\bigskip
+\subsection*{4--5}
+(a)
+\begin{align*}
+    \bm{\sigma} &=J^{-1}\bn{P F^T} \\
+    &= \frac1{\det(\bn{F} )}\frac{\partial \Psi (\bn{F})}{\bn{F}} \bn{F^T} \\
+    & = \frac 1{\sqrt{\det(\bn{B})}} \frac{\partial \Psi (\bn{B})}{\bn{B}}  \frac{\partial \bn{B}}{\bn{F}}\bn{F^T} \\
+    &= \frac 2 {\sqrt{I_3}}\frac{\partial \Psi (\bn{B})}{\bn{B}} \bn{B} \\
+\end{align*}
+Thus, 
+\begin{align*}
+    \bm{\sigma} &=\frac2{\sqrt{I_3}} [ \frac{-C_{10}}{2} J_m \frac1{(1 - \frac{I_1-3}{J_m} )}\cdot \frac{-1}{J_m}\frac{\partial I_1}{\partial\bn{B}} + C_{01}\frac1{I_2}\frac{\partial I_2}{\partial\bn{B}}]\bn{B} \\
+\end{align*}
+where $\frac{\partial I_1}{\partial\bn{B}} = \bn{I},\ \frac{\partial I_2}{\partial\bn{B}} = \frac12(2 \text{tr}(\bn{B})\bn{I}-2\bn{B})=I_1 \bn{I} -\bn{B}$ \\
+Thus,
+\begin{align*}
+    \bm{\sigma} &=\frac2{\sqrt{I_3}} [ \frac{-C_{10}}{2} J_m \frac1{(1 - \frac{I_1-3}{J_m} )}\cdot \frac{-1}{J_m}\bn{I} + C_{01}\frac1{I_2}(I_1 \bn{I} -\bn{B})]\bn{B} \\
+    &= \frac1{\sqrt{I_3}}[\frac{C_{10}J_m}{J_m - (I_1-3)}\bn{B} +\frac{2C_{01}}{I_2}(I_1 \bn{B}-\bn{B}^2)] \\
+    &= \frac1{\sqrt{I_3}}[\frac{C_{10}J_m}{J_m - (I_1-3)}\bn{B} +\frac{2C_{01}}{I_2}(I_2\bn{I}-I_3\bn{B^{-1}})] \\
+    &= 2C_{01}\bn{I} +\frac{C_{10}J_m}{J_m - (I_1-3)}\bn{B}-\frac{2C_{01}}{I_2}\bn{B^{-1}} \\
+\end{align*}
+The last equation is true when the material is incompressible so $I_3 =1$. If $p=-2C_{01}$, the formula in (a) is valid.
+
+\medskip
+(b)By comparing the modulus formula and recalling $\bm{\sigma} = \mu \bn{B}$, we have 
+\begin{equation*}
+    \mu(\gamma^2)=\frac{C_{10}J_m}{J_m - (I_1-3)}+\frac{2C_{01}}{I_2} \\
+\end{equation*}
+When $\gamma$ approaches 0, $I_1$ and $I_2$ both approach 3. So
+\begin{align*}
+    \lim\limits_{\gamma \rightarrow 0} \mu(\gamma^2) &=\frac{C_{10}J_m}{J_m - (3-3)}+\frac{2C_{01}}{3}\\
+    &= C_{10} + \frac{2}{3} C_{01}
+\end{align*}
+
+
+\bigskip
+\bigskip
+PartIV \\
+\includepdf[pages=-]{part4.pdf}
